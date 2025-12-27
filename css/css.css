@@ -1,0 +1,305 @@
+/*通用类*/
+* {
+	margin: 0;
+	padding: 0;
+}
+
+img {
+	border: none;
+}
+
+a {
+	cursor: pointer;/* 鼠标移到链接上显示手型 */
+	text-decoration: none; /* 去除链接下划线 */
+	outline: none; /* 去除链接聚焦时的外边框 */
+}
+
+ul {
+	list-style-type: none;
+}
+
+
+.clear {
+	font: 0px Arial;
+	line-height: 0;
+	height: 0;
+	overflow: hidden;
+	clear: both;
+}
+
+
+.main {
+	width: 1200px;/* 固定宽度，适配PC端 */
+	margin-left: auto;
+	margin-right: auto;/* 左右margin自动，实现水平居中 */
+}
+
+.head {
+	height: 80px;/* 头部高度 */
+	line-height: 80px;/* 行高等于高度，实现文字垂直居中 */
+	background-color: #fd9bca;/* 粉色背景 */
+}
+
+.head .logo {
+	float: left;
+}
+
+.head .logo img {
+	width: 140px;/* 左浮动，让logo居左 */
+	margin-top: 10px;/* 顶部外边距，让图片垂直居中（80-140/2≈10） */
+}
+
+.head .nav {
+	float: right;/* 右浮动，让导航居右 */
+}
+
+.head .nav ul li {
+	float: left; /* 列表项左浮动，实现横向导航 */
+	margin: 0 30px;/* 列表项左右间距 */
+
+}
+
+.head .nav ul li a {
+	color: #fff; /* 链接文字白色 */
+	display: block;/* 转为块级元素，点击范围更大 */
+}
+
+
+.box {
+	width: 100%;
+	height: 400px;
+	overflow: hidden;/* 隐藏超出容器的内容 */
+	position: relative;/* 作为子元素绝对定位的参考父级 */
+}
+
+.box-1 ul {}
+
+.box-1 ul li {
+	width: 100%;
+	height: 400px;
+	position: relative;/* 为图片标题定位做参考 */
+	overflow: hidden;
+}
+
+.box-1 ul li img {
+	display: block;/* 去除图片底部的默认空白 */
+	width: 100%;
+	height: 400px;
+	display: block;
+	object-fit: cover;/* 图片等比缩放，覆盖容器（不拉伸） */
+}
+
+.box-1 ul li h2 {
+	position: absolute;/* 绝对定位，悬浮在图片下方 */
+	left: 0;
+	bottom: 0;
+	height: 40px;
+	width: 100%;
+	background: rgba(125, 125, 120, .4);/* 半透明灰色背景 */
+	text-indent: 2em; /* 文本缩进2个字符，美化排版 */
+	padding-right: 500px;/* 右侧留白，避免文字被轮播点遮挡 */
+	font-size: 15px;
+	line-height: 40px;/* 垂直居中 */
+	text-overflow: ellipsis;/* 文字溢出显示省略号 */
+	overflow: hidden; /* 隐藏溢出文字 */
+	white-space: nowrap;/* 强制文字单行显示 */
+	font-weight: normal;/* 取消粗体 */
+	color: ghostwhite/* 浅白色文字 */
+}
+
+.box-2 {
+	position: absolute;/* 轮播点容器，绝对定位在轮播图右下角 */
+	right: 10px;
+	bottom: 14px;
+}
+
+.box-2 ul li {
+	float: left;/* 轮播点横向排列 */
+	width: 12px;
+	height: 12px;
+	overflow: hidden;
+	margin: 0 5px; /* 轮播点间距 */
+	border-radius: 50%;/* 圆形轮播点 */
+	background: rgba(0, 0, 0, 0.5);/* 未选中的轮播点：半透明黑色 */
+	text-indent: 100px; /* 把数字文本推到容器外隐藏 */
+	cursor: pointer;/* 手型鼠标 */
+}
+
+.box-2 ul .on {
+	background: rgba(255, 255, 255, 0.6); /* 选中的轮播点：半透明白色 */
+}
+
+.box-3 span {
+	position: absolute;/* 左右切换按钮，绝对定位在轮播图两侧 */
+	color: rgba(0, 0, 0, 0.3);
+	background: rgba(0, 0, 0, 0.3);/* 半透明背景 */
+	width: 50px;
+	height: 80px;
+	top: 50%;/* 垂直居中：先定位到50% */
+	font-family: "宋体";
+	line-height: 80px;/* 文字垂直居中 */
+	font-size: 60px;
+	margin-top: -40px;/* 再向上偏移自身高度的一半，实现精准居中 */
+	border-radius: 5px;/* 圆角按钮 */
+	text-align: center;
+	cursor: pointer;
+}
+
+.box-3 .prev {
+	left: 10px; /* 上一张按钮居左 */
+}
+
+.box-3 .next {
+	right: 10px;/* 下一张按钮居右 */
+}
+
+.box-3 span::selection {
+	background: transparent;/* 禁止选中按钮文字 */
+}
+
+.box-3 span:hover {
+	background: rgba(0, 0, 0, .5);/* 鼠标悬浮时加深背景 */
+	color: rgba(0, 0, 0, 1);
+
+}
+.kuai1{
+	margin: 30px 0;/* 上下外边距，分隔模块 */
+}
+.kuai1 .left {
+	width: 50%;
+	float: left; /* 左半区：图片 */
+}
+
+.kuai1 .left img{
+	width: 80%;/* 图片宽度80%，留边距 */
+}
+
+.kuai1 .rii-te {/* 注意：这里是笔误，应该是.right */
+	width: 50%;
+	float: left;/* 右半区：文字 */
+} 
+.kuai1 .rii-te h3{
+	font-size: 30px;
+	color: #fd9bca;/* 粉色标题，呼应主题 */
+}
+
+.kuai1 .rii-te p{
+	color: #fd9bca;
+	line-height: 30px;
+	line-height: 30px;
+	padding-top: 30px;
+}
+
+.kuai1 .rii-te a{
+	display: block;/* 转为块级元素，设置宽高 */
+	width: 100px;
+	height: 40px;
+	background-color: #fd9bca;
+	border-radius: 10px; /* 圆角按钮 */
+	margin-top: 50px;
+	text-align: center;
+	line-height: 40px;/* 文字垂直居中 */
+	color: #fff;
+}
+.kuai2{
+	margin-bottom: 50px;
+}
+.kuai2 ul {
+	margin-left: -10px;
+	margin-right: -10px; /* 抵消子元素的左右padding，避免整体宽度溢出 */
+}
+.kuai2 ul li{
+	width: 25%;/* 4列布局，每列25% */
+	float: left;
+	padding: 0 10px; /* 列间距 */
+	box-sizing: border-box;/* 让padding包含在宽度内，避免布局错乱 */
+}
+
+.kuai2 ul li img{
+	width: 100%;
+	height: 230px;
+	display: block;
+}
+
+.foot{
+	background-color: #c6e7fa;
+	width: 100%;
+	height: 60px;
+	line-height: 60px;
+	text-align: center;
+	color: #fff;
+}
+
+.banner img{
+	width: 100%;
+	height: 400px;
+	object-fit: cover;
+}
+
+
+.kuai2-two ul li{
+	width: 33.33%;/* 3列布局，家族成员页面用 */
+	margin: 20px 0;
+	
+}
+.kuai2-two ul li img{
+	height: 300px;
+	object-fit: cover;
+}
+.kuai2-two ul li  p{
+	display: block;
+	text-align: center;/* 图片下方文字居中 */
+	padding-top: 15px;
+}
+.kuai4{
+	padding-bottom: 150px;/* 底部内边距，分隔内容和页脚 */
+}
+.title {
+	text-align: center;
+	font-size: 30px;
+	padding: 30px 0;
+	color: #fd9bca;/* 粉色标题 */
+}
+
+.kuai5{
+	width: 500px;/* 表单容器宽度 */
+	margin: 0 auto; /* 水平居中 */
+	padding: 30px 20px;
+	border-radius: 20px; /* 圆角边框 */
+	border: 1px solid #fd9bca;/* 粉色边框，呼应主题 */
+	margin: 100px auto;/* 顶部外边距，让表单居中显示 */
+	
+}
+
+.kuai5 label{
+	display: block;/* 标签独占一行 */
+}
+
+.kuai5 input{
+	width: 100%;
+	height: 50px;
+	margin: 30px 0;
+	border: 1px solid #fd9bca;/* 粉色边框 */
+	padding-left: 20px;
+	box-sizing: border-box;/* padding包含在宽度内 */
+}
+
+.kuai5 textarea{
+	width: 100%;
+	height: 230px;
+	margin: 30px 0;
+	border: 1px solid #fd9bca;
+	padding-left: 20px;
+	box-sizing: border-box;
+}
+
+.kuai5 button{
+	width: 100%;
+	height: 50px;
+	border: 1px solid #fd9bca;
+	background-color: #fd9bca;/* 粉色背景 */
+	border-radius: 5px;
+	margin: 30px 0;
+	font-size: 20px;
+	color: #fff; /* 白色文字 */
+}
